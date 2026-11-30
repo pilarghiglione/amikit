@@ -1,0 +1,90 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { formatARS } from '../../domain';
+
+interface Props extends HTMLAttributes<'span'> {
+  price: number | string;
+  prefix?: string;
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'lime' | 'yellow' | 'ink';
+  class?: string;
+}
+
+const {
+  price,
+  prefix,
+  size = 'md',
+  variant = 'lime',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const formattedPrice = typeof price === 'number' ? formatARS(price) : price;
+---
+
+<span
+  class:list={['price-pill', `size-${size}`, `variant-${variant}`, className]}
+  {...rest}
+>
+  {prefix && <span class="price-prefix">{prefix}</span>}
+  <span class="price-value num">{formattedPrice}</span>
+</span>
+
+<style>
+  .price-pill {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--space-1);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .price-prefix {
+    font-size: 0.8em;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .price-value {
+    letter-spacing: -0.01em;
+  }
+
+  /* Sizes */
+  .size-sm {
+    padding: 0.2rem 0.55rem;
+    font-size: var(--text-sm);
+  }
+
+  .size-md {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-base);
+  }
+
+  .size-lg {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xl);
+  }
+
+  /* Variants */
+  .variant-lime {
+    background: var(--lime);
+    color: var(--ink-deep);
+  }
+
+  .variant-yellow {
+    background: var(--box-yellow);
+    color: var(--ink-deep);
+  }
+
+  .variant-ink {
+    background: var(--ink-deep);
+    color: var(--lime);
+  }
+</style>

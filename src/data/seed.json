@@ -1,0 +1,584 @@
+{
+  "products": [
+    {
+      "id": "crema-manos",
+      "name": "Crema para manos",
+      "active": true,
+      "example": true,
+      "photo": "/img/product-sheep-hand-cream.jpg",
+      "variants": [
+        {
+          "id": "crema-manos-oveja",
+          "productId": "crema-manos",
+          "label": "Oveja",
+          "stock": 14,
+          "reserved": 0,
+          "price": 4500
+        },
+        {
+          "id": "crema-manos-limon",
+          "productId": "crema-manos",
+          "label": "Limón",
+          "stock": 10,
+          "reserved": 0,
+          "price": 4500
+        },
+        {
+          "id": "crema-manos-aloe",
+          "productId": "crema-manos",
+          "label": "Aloe",
+          "stock": 9,
+          "reserved": 0,
+          "price": 4500
+        }
+      ]
+    },
+    {
+      "id": "balsamo-labial",
+      "name": "Bálsamo labial",
+      "active": true,
+      "example": true,
+      "photo": "/img/product-honey-lip-balm.jpg",
+      "variants": [
+        {
+          "id": "balsamo-labial-coco",
+          "productId": "balsamo-labial",
+          "label": "Coco",
+          "stock": 12,
+          "reserved": 0,
+          "price": 3000
+        },
+        {
+          "id": "balsamo-labial-lavanda",
+          "productId": "balsamo-labial",
+          "label": "Lavanda",
+          "stock": 8,
+          "reserved": 0,
+          "price": 3000
+        },
+        {
+          "id": "balsamo-labial-aloe",
+          "productId": "balsamo-labial",
+          "label": "Aloe",
+          "stock": 10,
+          "reserved": 0,
+          "price": 3000
+        }
+      ]
+    },
+    {
+      "id": "mascara-facial",
+      "name": "Máscara facial",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "mascara-facial-kiwi",
+          "productId": "mascara-facial",
+          "label": "Kiwi",
+          "stock": 12,
+          "reserved": 0,
+          "price": 2500
+        },
+        {
+          "id": "mascara-facial-naranja",
+          "productId": "mascara-facial",
+          "label": "Naranja",
+          "stock": 10,
+          "reserved": 0,
+          "price": 2500
+        },
+        {
+          "id": "mascara-facial-rosa",
+          "productId": "mascara-facial",
+          "label": "Rosa",
+          "stock": 8,
+          "reserved": 0,
+          "price": 2500
+        }
+      ]
+    },
+    {
+      "id": "toallitas-desmaquillantes",
+      "name": "Toallitas desmaquillantes",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "toallitas-desmaquillantes-rosa",
+          "productId": "toallitas-desmaquillantes",
+          "label": "Rosa",
+          "stock": 9,
+          "reserved": 0,
+          "price": 3500
+        },
+        {
+          "id": "toallitas-desmaquillantes-vitamina-c",
+          "productId": "toallitas-desmaquillantes",
+          "label": "Vitamina C",
+          "stock": 9,
+          "reserved": 0,
+          "price": 3500
+        }
+      ]
+    },
+    {
+      "id": "repelente-solido",
+      "name": "Repelente sólido",
+      "active": true,
+      "example": true,
+      "photo": "/img/product-mosquito-repellent.jpg",
+      "variants": [
+        {
+          "id": "repelente-solido-menta-y-limon",
+          "productId": "repelente-solido",
+          "label": "Menta y limón",
+          "stock": 16,
+          "reserved": 0,
+          "price": 3800
+        }
+      ]
+    },
+    {
+      "id": "shampoo-solido",
+      "name": "Shampoo sólido",
+      "active": true,
+      "example": true,
+      "photo": "/img/product-charcoal-soap.jpg",
+      "variants": [
+        {
+          "id": "shampoo-solido-carbon",
+          "productId": "shampoo-solido",
+          "label": "Carbón",
+          "stock": 12,
+          "reserved": 0,
+          "price": 4200
+        }
+      ]
+    },
+    {
+      "id": "enjuague-bucal",
+      "name": "Enjuague bucal",
+      "active": true,
+      "example": true,
+      "photo": "/img/product-mint-mouthwash.jpg",
+      "variants": [
+        {
+          "id": "enjuague-bucal-menta",
+          "productId": "enjuague-bucal",
+          "label": "Menta",
+          "stock": 18,
+          "reserved": 0,
+          "price": 2000
+        },
+        {
+          "id": "enjuague-bucal-menta-intensa",
+          "productId": "enjuague-bucal",
+          "label": "Menta intensa",
+          "stock": 14,
+          "reserved": 0,
+          "price": 2000
+        }
+      ]
+    },
+    {
+      "id": "protector-solar-50",
+      "name": "Protector solar SPF 50",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "protector-solar-50-sobre-30-ml",
+          "productId": "protector-solar-50",
+          "label": "Sobre 30 ml",
+          "stock": 10,
+          "reserved": 0,
+          "price": 5500
+        }
+      ]
+    },
+    {
+      "id": "protector-solar-60",
+      "name": "Protector solar SPF 60",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "protector-solar-60-sobre-30-ml",
+          "productId": "protector-solar-60",
+          "label": "Sobre 30 ml",
+          "stock": 12,
+          "reserved": 0,
+          "price": 5800
+        }
+      ]
+    },
+    {
+      "id": "limpiador-facial",
+      "name": "Limpiador facial",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "limpiador-facial-aloe",
+          "productId": "limpiador-facial",
+          "label": "Aloe",
+          "stock": 9,
+          "reserved": 0,
+          "price": 4800
+        },
+        {
+          "id": "limpiador-facial-pepino",
+          "productId": "limpiador-facial",
+          "label": "Pepino",
+          "stock": 7,
+          "reserved": 0,
+          "price": 4800
+        }
+      ]
+    },
+    {
+      "id": "perfume-solido-mujer",
+      "name": "Perfume sólido mujer",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "perfume-solido-mujer-floral",
+          "productId": "perfume-solido-mujer",
+          "label": "Floral",
+          "stock": 7,
+          "reserved": 0,
+          "price": 6500
+        },
+        {
+          "id": "perfume-solido-mujer-vainilla",
+          "productId": "perfume-solido-mujer",
+          "label": "Vainilla",
+          "stock": 6,
+          "reserved": 0,
+          "price": 6500
+        }
+      ]
+    },
+    {
+      "id": "sombra-ojos",
+      "name": "Sombra para ojos",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "sombra-ojos-nude",
+          "productId": "sombra-ojos",
+          "label": "Nude",
+          "stock": 8,
+          "reserved": 0,
+          "price": 4000
+        },
+        {
+          "id": "sombra-ojos-rosa",
+          "productId": "sombra-ojos",
+          "label": "Rosa",
+          "stock": 6,
+          "reserved": 0,
+          "price": 4000
+        }
+      ]
+    },
+    {
+      "id": "iluminador-ojos",
+      "name": "Iluminador para ojos",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "iluminador-ojos-dorado",
+          "productId": "iluminador-ojos",
+          "label": "Dorado",
+          "stock": 7,
+          "reserved": 0,
+          "price": 4200
+        },
+        {
+          "id": "iluminador-ojos-rosa",
+          "productId": "iluminador-ojos",
+          "label": "Rosa",
+          "stock": 6,
+          "reserved": 0,
+          "price": 4200
+        }
+      ]
+    },
+    {
+      "id": "set-maquillaje",
+      "name": "Set de maquillaje",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "set-maquillaje-pinceles-rosa",
+          "productId": "set-maquillaje",
+          "label": "Pinceles rosa",
+          "stock": 6,
+          "reserved": 0,
+          "price": 7500
+        }
+      ]
+    },
+    {
+      "id": "almohadillas-make-up",
+      "name": "Almohadillas make up",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "almohadillas-make-up-pack-x-20",
+          "productId": "almohadillas-make-up",
+          "label": "Pack x 20",
+          "stock": 10,
+          "reserved": 0,
+          "price": 2200
+        }
+      ]
+    },
+    {
+      "id": "perfume-hombre-35ml",
+      "name": "Perfume hombre 35 ml",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "perfume-hombre-35ml-amaderado",
+          "productId": "perfume-hombre-35ml",
+          "label": "Amaderado",
+          "stock": 6,
+          "reserved": 0,
+          "price": 8500
+        }
+      ]
+    },
+    {
+      "id": "jabon-carbon",
+      "name": "Jabón de carbón",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "jabon-carbon-carbon-activado",
+          "productId": "jabon-carbon",
+          "label": "Carbón activado",
+          "stock": 10,
+          "reserved": 0,
+          "price": 2800
+        }
+      ]
+    },
+    {
+      "id": "pinceles-maquillaje",
+      "name": "Pinceles de maquillaje",
+      "active": true,
+      "example": true,
+      "variants": [
+        {
+          "id": "pinceles-maquillaje-set-x-7",
+          "productId": "pinceles-maquillaje",
+          "label": "Set x 7",
+          "stock": 5,
+          "reserved": 0,
+          "price": 6000
+        }
+      ]
+    }
+  ],
+  "kits": [
+    {
+      "id": "mini-1",
+      "name": "Mini 1",
+      "size": "Mini",
+      "price": 15000,
+      "active": true,
+      "photo": "/img/kit-box-vitamin-c-orange-honey-balm.jpg"
+    },
+    {
+      "id": "mini-2",
+      "name": "Mini 2",
+      "size": "Mini",
+      "price": 15000,
+      "active": true,
+      "photo": "/img/kit-box-mouthwash-soap-repellent.jpg"
+    },
+    {
+      "id": "medio-1",
+      "name": "Medio 1",
+      "size": "Medio",
+      "price": 22000,
+      "active": true,
+      "photo": "/img/kit-box-heart-window-citrus-masks.jpg"
+    },
+    {
+      "id": "medio-2",
+      "name": "Medio 2",
+      "size": "Medio",
+      "price": 22000,
+      "active": true,
+      "photo": "/img/kit-box-sheep-cream-sunscreen-mouthwash.jpg"
+    },
+    {
+      "id": "premium-ella",
+      "name": "Premium (ella)",
+      "size": "Premium",
+      "price": 30000,
+      "active": true,
+      "photo": "/img/kit-premium-collagen-mask-makeup-brushes.jpg"
+    },
+    {
+      "id": "premium-el",
+      "name": "Premium (él)",
+      "size": "Premium",
+      "price": 30000,
+      "active": true
+    }
+  ],
+  "kitItems": [
+    {
+      "kitId": "mini-1",
+      "productId": "crema-manos",
+      "quantity": 1
+    },
+    {
+      "kitId": "mini-1",
+      "productId": "balsamo-labial",
+      "quantity": 1
+    },
+    {
+      "kitId": "mini-1",
+      "productId": "mascara-facial",
+      "quantity": 1
+    },
+    {
+      "kitId": "mini-1",
+      "productId": "toallitas-desmaquillantes",
+      "quantity": 1
+    },
+    {
+      "kitId": "mini-2",
+      "productId": "crema-manos",
+      "quantity": 1
+    },
+    {
+      "kitId": "mini-2",
+      "productId": "repelente-solido",
+      "quantity": 1
+    },
+    {
+      "kitId": "mini-2",
+      "productId": "shampoo-solido",
+      "quantity": 1
+    },
+    {
+      "kitId": "mini-2",
+      "productId": "enjuague-bucal",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-1",
+      "productId": "mascara-facial",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-1",
+      "productId": "protector-solar-50",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-1",
+      "productId": "limpiador-facial",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-1",
+      "productId": "toallitas-desmaquillantes",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-2",
+      "productId": "crema-manos",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-2",
+      "productId": "repelente-solido",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-2",
+      "productId": "shampoo-solido",
+      "quantity": 1
+    },
+    {
+      "kitId": "medio-2",
+      "productId": "enjuague-bucal",
+      "quantity": 2
+    },
+    {
+      "kitId": "medio-2",
+      "productId": "protector-solar-60",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-ella",
+      "productId": "perfume-solido-mujer",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-ella",
+      "productId": "sombra-ojos",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-ella",
+      "productId": "iluminador-ojos",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-ella",
+      "productId": "set-maquillaje",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-ella",
+      "productId": "almohadillas-make-up",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-ella",
+      "productId": "mascara-facial",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-el",
+      "productId": "perfume-hombre-35ml",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-el",
+      "productId": "crema-manos",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-el",
+      "productId": "protector-solar-60",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-el",
+      "productId": "balsamo-labial",
+      "quantity": 1
+    },
+    {
+      "kitId": "premium-el",
+      "productId": "enjuague-bucal",
+      "quantity": 2
+    }
+  ]
+}

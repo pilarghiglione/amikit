@@ -1,0 +1,11 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import StockPage from '../../components/admin/StockPage';
+---
+
+<Admin title="Stock">
+  <StockPage client:load />
+  <noscript>
+    <p class="ad-wrap">Para usar el panel necesitás activar JavaScript.</p>
+  </noscript>
+</Admin>

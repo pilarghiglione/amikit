@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T04:17:49Z",
+  "title": "Design System: AmiKit",
+  "extensions": {
+    "colorMeta": {
+      "electric-blue": {
+        "role": "primary",
+        "displayName": "Electric Blue",
+        "canonical": "#1f3fbf",
+        "tonalRamp": [
+          "#111a4e",
+          "#15246c",
+          "#182e8a",
+          "#1c38a8",
+          "#1f3fbf",
+          "#566ecf",
+          "#8c9ddf",
+          "#c3ccef"
+        ]
+      },
+      "electric-blue-deep": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "#1a35a0",
+        "tonalRamp": [
+          "#101846",
+          "#12205e",
+          "#152776",
+          "#182f8e",
+          "#1a35a0",
+          "#5266b8",
+          "#8a98d0",
+          "#c2cae7"
+        ]
+      },
+      "electric-blue-soft": {
+        "role": "primary",
+        "displayName": "Soft Blue",
+        "canonical": "#4a67d9",
+        "tonalRamp": [
+          "#1c2454",
+          "#283678",
+          "#34489b",
+          "#415abe",
+          "#4a67d9",
+          "#768ce2",
+          "#a2b1ec",
+          "#ced6f6"
+        ]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Lime",
+        "canonical": "#c0e64c",
+        "tonalRamp": [
+          "#394431",
+          "#5d6f38",
+          "#819a3f",
+          "#a5c647",
+          "#c0e64c",
+          "#ceeb79",
+          "#ddf0a6",
+          "#ecf6d2"
+        ]
+      },
+      "lime-pressed": {
+        "role": "secondary",
+        "displayName": "Lime Pressed",
+        "canonical": "#a9d02f",
+        "tonalRamp": [
+          "#333e2a",
+          "#53652b",
+          "#728c2d",
+          "#91b32e",
+          "#a9d02f",
+          "#bddb63",
+          "#d2e697",
+          "#e6f0cb"
+        ]
+      },
+      "box-yellow": {
+        "role": "tertiary",
+        "displayName": "Box Yellow",
+        "canonical": "#f5d90a",
+        "tonalRamp": [
+          "#464120",
+          "#75691a",
+          "#a39214",
+          "#d2bb0e",
+          "#f5d90a",
+          "#f6e247",
+          "#f8ea84",
+          "#f9f2c2"
+        ]
+      },
+      "box-yellow-shade": {
+        "role": "tertiary",
+        "displayName": "Box Yellow Shade",
+        "canonical": "#d9bd00",
+        "tonalRamp": [
+          "#3f3a1e",
+          "#685d16",
+          "#91800e",
+          "#baa306",
+          "#d9bd00",
+          "#e1cc40",
+          "#eadc80",
+          "#f2ecbf"
+        ]
+      },
+      "table-red": {
+        "role": "tertiary",
+        "displayName": "Table Red",
+        "canonical": "#e8482c",
+        "tonalRamp": [
+          "#431c29",
+          "#6f282a",
+          "#9b342b",
+          "#c73f2b",
+          "#e8482c",
+          "#ec7561",
+          "#f1a296",
+          "#f6ceca"
+        ]
+      },
+      "brand-ink": {
+        "role": "neutral",
+        "displayName": "Brand Ink",
+        "canonical": "#3e3b6a",
+        "tonalRamp": [
+          "#181938",
+          "#222246",
+          "#2c2b53",
+          "#363460",
+          "#3e3b6a",
+          "#6d6b8f",
+          "#9c9bb4",
+          "#cbcbda"
+        ]
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Ink Deep",
+        "canonical": "#1b1a3a",
+        "tonalRamp": [
+          "#10112c",
+          "#131330",
+          "#161634",
+          "#191837",
+          "#1b1a3a",
+          "#53526b",
+          "#8a8a9c",
+          "#c2c3ce"
+        ]
+      },
+      "mist-50": {
+        "role": "neutral",
+        "displayName": "Mist 50",
+        "canonical": "#f4f6fd",
+        "tonalRamp": [
+          "#46485d",
+          "#747688",
+          "#a3a5b2",
+          "#d1d3dd",
+          "#f4f6fd",
+          "#f6f7fe",
+          "#f7f8fe",
+          "#f8fafe"
+        ]
+      },
+      "mist-100": {
+        "role": "neutral",
+        "displayName": "Mist 100",
+        "canonical": "#e7ebf8",
+        "tonalRamp": [
+          "#43455c",
+          "#6f7186",
+          "#9a9eaf",
+          "#c6cad9",
+          "#e7ebf8",
+          "#eceffa",
+          "#f0f3fc",
+          "#f5f7fd"
+        ]
+      },
+      "mist-200": {
+        "role": "neutral",
+        "displayName": "Mist 200",
+        "canonical": "#d3daf1",
+        "tonalRamp": [
+          "#3e415a",
+          "#666a82",
+          "#8d93ab",
+          "#b5bbd3",
+          "#d3daf1",
+          "#dde2f4",
+          "#e6eaf8",
+          "#f0f3fc"
+        ]
+      },
+      "mist-300": {
+        "role": "neutral",
+        "displayName": "Mist 300",
+        "canonical": "#b4bedf",
+        "tonalRamp": [
+          "#363a56",
+          "#585d7a",
+          "#79809f",
+          "#9ba4c4",
+          "#b4bedf",
+          "#c6cde7",
+          "#d7dcef",
+          "#e8ecf7"
+        ]
+      },
+      "slate-500": {
+        "role": "neutral",
+        "displayName": "Slate 500",
+        "canonical": "#6f79a8",
+        "tonalRamp": [
+          "#252948",
+          "#393e62",
+          "#4c547b",
+          "#606995",
+          "#6f79a8",
+          "#929abe",
+          "#b4bad4",
+          "#d7dae9"
+        ]
+      },
+      "slate-700": {
+        "role": "neutral",
+        "displayName": "Slate 700",
+        "canonical": "#3b4170",
+        "tonalRamp": [
+          "#181b3a",
+          "#212548",
+          "#2b2f57",
+          "#343965",
+          "#3b4170",
+          "#6b7094",
+          "#9a9eb8",
+          "#caccdb"
+        ]
+      },
+      "night-900": {
+        "role": "neutral",
+        "displayName": "Night 900",
+        "canonical": "#15173a",
+        "tonalRamp": [
+          "#0e102c",
+          "#101230",
+          "#121434",
+          "#141637",
+          "#15173a",
+          "#4e506b",
+          "#88899c",
+          "#c1c2ce"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Danger",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#361426",
+          "#571924",
+          "#791e22",
+          "#9a2220",
+          "#b3261e",
+          "#c55b56",
+          "#d6908e",
+          "#e8c6c7"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#15173a",
+          "#3b4170",
+          "#6f79a8",
+          "#b4bedf",
+          "#d3daf1",
+          "#e7ebf8",
+          "#f4f6fd",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home h1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 and price-board size names."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3, card and step titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Hints, badges, admin tab labels; sentence case."
+      },
+      "wordmark": {
+        "displayName": "Wordmark (placeholder)",
+        "purpose": "Script stand-in until the SVG logo arrives."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sticker-small",
+        "value": "0 2px 6px rgb(27 26 58 / 0.18)",
+        "purpose": "Pressed buttons, small tags, builder cards."
+      },
+      {
+        "name": "box-medium",
+        "value": "0 8px 20px rgb(27 26 58 / 0.24), 0 2px 4px rgb(27 26 58 / 0.14)",
+        "purpose": "Yellow boxes, primary buttons, stickers, prints, dialogs."
+      },
+      {
+        "name": "bottom-bar",
+        "value": "0 -8px 20px rgb(27 26 58 / 0.35)",
+        "purpose": "Mobile builder bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single easing for all state transitions."
+      },
+      {
+        "name": "duration",
+        "value": "220ms",
+        "purpose": "Public transitions; admin uses 150ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "48rem"
+      },
+      {
+        "name": "desktop",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lime sticker pill; the one action on a public screen.",
+      "html": "<button class=\"ds-btn-primary\">Armá tu kit</button>",
+      "css": ".ds-btn-primary{background:var(--lime,#c0e64c);color:var(--ink-deep,#1b1a3a);min-height:3rem;padding:.75rem 1.5rem;border:2px solid transparent;border-radius:999px;font:800 1.0625rem/1.1 Montserrat,system-ui,sans-serif;box-shadow:0 8px 20px rgb(27 26 58/.24),0 2px 4px rgb(27 26 58/.14);cursor:pointer;transition:transform 220ms cubic-bezier(.16,1,.3,1),background-color 220ms}.ds-btn-primary:hover{background:var(--lime-600,#a9d02f);transform:translateY(-2px)}.ds-btn-primary:active{transform:none;box-shadow:0 2px 6px rgb(27 26 58/.18)}.ds-btn-primary:focus-visible{outline:3px solid #f5d90a;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on the blue ground.",
+      "html": "<button class=\"ds-btn-outline\">Ver kits armados</button>",
+      "css": ".ds-btn-outline{background:transparent;color:#f4f6fd;min-height:3rem;padding:.75rem 1.5rem;border:2px solid #f4f6fd;border-radius:999px;font:800 1.0625rem/1.1 Montserrat,system-ui,sans-serif;cursor:pointer;transition:background-color 220ms}.ds-btn-outline:hover{background:rgb(244 246 253/.14)}.ds-btn-outline:focus-visible{outline:3px solid #f5d90a;outline-offset:3px}"
+    },
+    {
+      "name": "Price Label",
+      "kind": "chip",
+      "refersTo": "price-label",
+      "description": "Prices are always a bold lime pill.",
+      "html": "<span class=\"ds-price\">$ 18.500</span>",
+      "css": ".ds-price{display:inline-block;padding:.25rem .75rem;background:#c0e64c;color:#1b1a3a;border-radius:999px;font:800 1rem Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Kit Box",
+      "kind": "card",
+      "refersTo": "kit-box",
+      "description": "Yellow box holding a kit: name, price, availability, action.",
+      "html": "<article class=\"ds-kit\"><h3>Kit Mimo</h3><p class=\"ds-kit-row\"><span class=\"ds-kit-price\">$ 18.500</span><span>Disponible</span></p><a class=\"ds-kit-cta\" href=\"#\">Pedir este kit</a></article>",
+      "css": ".ds-kit{display:grid;gap:12px;padding:24px 16px;background:#f5d90a;color:#1b1a3a;border-radius:28px;box-shadow:0 8px 20px rgb(27 26 58/.24),0 2px 4px rgb(27 26 58/.14);font-family:Lato,system-ui,sans-serif}.ds-kit h3{margin:0;font:800 1.5rem/1.08 Montserrat,system-ui,sans-serif;letter-spacing:-.02em}.ds-kit-row{display:flex;gap:12px;align-items:center;margin:0}.ds-kit-price{padding:4px 16px;background:#1b1a3a;color:#c0e64c;border-radius:999px;font:800 1.25rem Montserrat,system-ui,sans-serif}.ds-kit-cta{justify-self:start;padding:12px 24px;background:#c0e64c;color:#1b1a3a;border-radius:999px;font:800 1rem Montserrat,system-ui,sans-serif;text-decoration:none}.ds-kit-cta:hover{background:#a9d02f}.ds-kit-cta:focus-visible{outline:3px solid #1b1a3a;outline-offset:3px}"
+    },
+    {
+      "name": "Public Nav",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Blue header: script wordmark placeholder, link, lime CTA.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-mark\">AmiKit</span><nav><a href=\"#\">Kits</a><a class=\"ds-nav-cta\" href=\"#\">Armá tu kit</a></nav></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:8px 16px;background:#1f3fbf;color:#f4f6fd;border-bottom:1px solid rgb(244 246 253/.18);font-family:Lato,system-ui,sans-serif}.ds-mark{font:700 2.25rem/1 Caveat,cursive;color:#c0e64c}.ds-nav nav{display:flex;align-items:center;gap:4px}.ds-nav a{color:inherit;font-weight:700;font-size:.9375rem;padding:0 8px;text-decoration:underline;text-underline-offset:.2em}.ds-nav a.ds-nav-cta{background:#c0e64c;color:#1b1a3a;border-radius:999px;padding:8px 16px;text-decoration:none;font-family:Montserrat,system-ui,sans-serif;font-weight:800}.ds-nav a:focus-visible{outline:3px solid #f5d90a;outline-offset:3px}"
+    },
+    {
+      "name": "Wave Stripe",
+      "kind": "custom",
+      "refersTo": "electric-blue",
+      "description": "Recurring band and divider from the packaging.",
+      "html": "<div class=\"ds-wave\" role=\"presentation\"></div>",
+      "css": ".ds-wave{height:32px;background-color:#1f3fbf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cpath d='M0 9 Q16 -3 32 9 T64 9' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cpath d='M0 19 Q16 7 32 19 T64 19' fill='none' stroke='white' stroke-width='3.5' opacity='.75'/%3E%3Cpath d='M0 29 Q16 17 32 29 T64 29' fill='none' stroke='white' stroke-width='3.5' opacity='.5'/%3E%3C/svg%3E\");background-size:64px 32px;background-repeat:repeat-x}"
+    },
+    {
+      "name": "Admin Button (primary)",
+      "kind": "button",
+      "refersTo": "admin-button-primary",
+      "description": "Quiet solid blue action in the white admin.",
+      "html": "<button class=\"ds-ad-btn\">Guardar</button>",
+      "css": ".ds-ad-btn{min-height:44px;padding:8px 16px;background:#1f3fbf;color:#fff;border:1px solid #1f3fbf;border-radius:8px;font:700 .9375rem/1.1 Lato,system-ui,sans-serif;cursor:pointer;transition:background-color 150ms}.ds-ad-btn:hover{background:#1a35a0;border-color:#1a35a0}.ds-ad-btn:focus-visible{outline:3px solid #1f3fbf;outline-offset:2px}"
+    },
+    {
+      "name": "Admin Input",
+      "kind": "input",
+      "refersTo": "admin-input",
+      "description": "White field, mist border, 44px target.",
+      "html": "<label class=\"ds-ad-field\">Nombre<input class=\"ds-ad-input\" placeholder=\"Nombre del producto\"></label>",
+      "css": ".ds-ad-field{display:grid;gap:4px;font:700 .9375rem Lato,system-ui,sans-serif;color:#15173a}.ds-ad-input{min-height:44px;padding:8px 12px;border:1px solid #b4bedf;border-radius:8px;background:#fff;color:#15173a;font:400 .9375rem Lato,system-ui,sans-serif}.ds-ad-input:hover{border-color:#6f79a8}.ds-ad-input::placeholder{color:#6f79a8}.ds-ad-input:focus-visible{outline:3px solid #1f3fbf;outline-offset:2px}"
+    },
+    {
+      "name": "Admin Chip",
+      "kind": "chip",
+      "refersTo": "admin-chip",
+      "description": "Filter pill; pressed state is solid blue.",
+      "html": "<button class=\"ds-ad-chip\" aria-pressed=\"true\">Pendientes <span>4</span></button>",
+      "css": ".ds-ad-chip{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:4px 16px;border:1px solid #1f3fbf;border-radius:999px;background:#1f3fbf;color:#fff;font:700 .9375rem Lato,system-ui,sans-serif;cursor:pointer}.ds-ad-chip[aria-pressed=false]{background:#fff;color:#15173a;border-color:#b4bedf}.ds-ad-chip:hover{border-color:#1f3fbf}.ds-ad-chip:focus-visible{outline:3px solid #1f3fbf;outline-offset:2px}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "admin-card",
+      "description": "Order-state pill, tinted per state.",
+      "html": "<span class=\"ds-badge ds-b-p\">Pending</span> <span class=\"ds-badge ds-b-c\">Confirmed</span> <span class=\"ds-badge ds-b-d\">Delivered</span>",
+      "css": ".ds-badge{display:inline-block;padding:0 8px;border-radius:999px;font:700 .8125rem/1.7 Lato,system-ui,sans-serif;white-space:nowrap}.ds-b-p{background:#fff3b0;color:#5c4a00}.ds-b-c{background:#e7ebf8;color:#1a35a0}.ds-b-d{background:#dcf1dc;color:#1f5a28}"
+    },
+    {
+      "name": "Admin Card",
+      "kind": "card",
+      "refersTo": "admin-card",
+      "description": "Flat hairline container for list rows.",
+      "html": "<div class=\"ds-ad-card\"><strong>AK-7QK2</strong><span>Lucía P. · Retiro</span></div>",
+      "css": ".ds-ad-card{display:grid;gap:4px;padding:12px 16px;border:1px solid #d3daf1;border-radius:8px;background:#fff;color:#15173a;font:400 .9375rem Lato,system-ui,sans-serif}.ds-ad-card strong{font:800 1rem Montserrat,system-ui,sans-serif;color:#1f3fbf}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Box on the Blue Table",
+    "overview": "The public site is the gift box. A saturated electric-blue ground carries everything; lime marks every action and the wordmark; yellow surfaces are the boxes that hold products and prices; a red-orange and deep-blue split is the table the box sits on. The admin is the same brand in a different register: same tokens, radius scale and fonts, but on white, dense, and nearly monochrome with blue as the only accent.",
+    "keyCharacteristics": [
+      "Blue ground, lime action, yellow product surface; ink-deep (not black) for text on yellow and lime.",
+      "Pill buttons and labels; large soft radii on boxes (28px); admin drops to 8px.",
+      "Soft blurred shadows tinted with ink, used as lift under stickers and boxes.",
+      "Wave stripe as the only decorative motif besides tilted prints and round stickers.",
+      "Prices are always a label (lime pill, or ink pill with lime text on yellow)."
+    ],
+    "rules": [
+      {
+        "name": "The Lime Means Act Rule",
+        "body": "Lime is reserved for actions, prices, and the wordmark. It never fills a panel or decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The Box Surface Rule",
+        "body": "Product and price content sits on box yellow with ink-deep text; it never sits directly on the blue ground as body copy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Admin Rule",
+        "body": "In the admin, blue is the only chromatic accent. Status colors appear only as small badges and row washes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Price Rule",
+        "body": "Prices, quantities, and totals use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Placeholder Script Rule",
+        "body": "The Caveat wordmark stands in for the AmiKit Script SVG logo. Do not extend script type to headings, sections, or labels; replace it when the SVG arrives.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ink Shadow Rule",
+        "body": "Shadows are tinted ink-deep, never neutral black, and always soft-blurred.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the public ground electric blue and spend lime only on actions, prices, and the wordmark.",
+      "Do put products and prices on box-yellow surfaces with ink-deep text and a 28px radius.",
+      "Do use the wave stripe as the divider between the blue world and the ink footer.",
+      "Do keep the admin white, dense, 8px-radius, with blue as its only accent.",
+      "Do label unconfirmed sample products \"Ejemplo\" and keep the \"Sin stock\" sticker on unavailable kits.",
+      "Do keep every interactive target at least 44px and give it a visible focus ring in the register's own color."
+    ],
+    "donts": [
+      "Don't drift to a white product grid with a cart icon on the public site.",
+      "Don't use the muted #3e3b6a as a ground; it is ink only.",
+      "Don't use lime as a fill for panels or backgrounds.",
+      "Don't extend the Caveat script face beyond the placeholder wordmark.",
+      "Don't promise installments or compute shipping anywhere in the UI.",
+      "Don't bring the yellow, lime, or red surfaces into the admin outside small status badges."
+    ]
+  }
+}

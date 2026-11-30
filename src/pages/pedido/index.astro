@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import WaveDivider from '../../components/ui/WaveDivider.astro';
+import OrderPage from '../../components/order/OrderPage';
+---
+
+<Base
+  title="Tu pedido | AmiKit"
+  description="Revisá tu kit, completá tus datos y mandanos el pedido por WhatsApp. Entrega en Posadas."
+>
+  <div class="order-surface">
+    <WaveDivider fill="var(--paper-warm)" />
+    <OrderPage client:load />
+    <noscript>
+      <div class="container" style="padding-block: 2rem">
+        <p>
+          Para hacer tu pedido necesitás activar JavaScript. Mientras tanto podés ver los
+          <a href="/kits">kits ya armados</a>.
+        </p>
+      </div>
+    </noscript>
+  </div>
+</Base>

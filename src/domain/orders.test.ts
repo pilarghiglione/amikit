@@ -1,0 +1,290 @@
+import { describe, expect, it } from 'vitest';
+import {
+  advanceOrder,
+  cancelOrder,
+  confirmOrder,
+  createCustomOrder,
+  createKitOrder,
+  priceFreeze,
+} from './orders';
+import { availableStock } from './availability';
+import { kit, product, recipe, variant } from './fixtures';
+import type { Order, Product } from './types';
+
+const NOW = '2026-11-30T12:00:00.000Z';
+const meta = { id: 'o1', code: 'AK-TEST', now: NOW };
+const customer = {
+  customerName: 'Sofi',
+  fulfillment: 'pickup' as const,
+  paymentMethod: 'transfer' as const,
+};
+
+function catalog(): Product[] {
+  return [
+    product('balm', [
+      variant('balm-coco', 'balm', 2, 0, 3000),
+      variant('balm-aloe', 'balm', 1, 0, 3000),
+    ]),
+    product('mouthwash', [variant('mw-mint', 'mouthwash', 4, 0, 2000)]),
+  ];
+}
+
+function pendingKitOrder(): Order {
+  return createKitOrder(kit, recipe, catalog(), customer, meta);
+}
+
+const goodAssignments = {
+  balm: [{ variantId: 'balm-coco', quantity: 1 }],
+  mouthwash: [{ variantId: 'mw-mint', quantity: 2 }],
+};
+
+function stockOf(products: Product[], variantId: string) {
+  const v = products.flatMap((p) => p.variants).find((x) => x.id === variantId)!;
+  return { stock: v.stock, reserved: v.reserved, available: availableStock(v) };
+}
+
+describe('createKitOrder', () => {
+  it('stores a Pending order with the fixed kit price and the recipe items', () => {
+    const order = pendingKitOrder();
+    expect(order.status).toBe('Pending');
+    expect(order.kind).toBe('kit');
+    expect(order.code).toBe('AK-TEST');
+    expect(order.total).toBe(15000);
+    expect(order.items.map((i) => [i.productId, i.quantity])).toEqual([
+      ['balm', 1],
+      ['mouthwash', 2],
+    ]);
+  });
+
+  it('does not reserve any stock', () => {
+    const products = catalog();
+    createKitOrder(kit, recipe, products, customer, meta);
+    expect(stockOf(products, 'balm-coco').reserved).toBe(0);
+  });
+
+  it('requires an address for delivery', () => {
+    expect(() =>
+      createKitOrder(kit, recipe, catalog(), { ...customer, fulfillment: 'delivery' }, meta),
+    ).toThrow(/address/i);
+  });
+});
+
+describe('createCustomOrder', () => {
+  it('totals the sum of the chosen products', () => {
+    const order = createCustomOrder(
+      [{ productId: 'balm', quantity: 2 }, { productId: 'mouthwash', quantity: 1 }],
+      catalog(),
+      customer,
+      meta,
+    );
+    expect(order.kind).toBe('custom');
+    expect(order.total).toBe(3000 * 2 + 2000);
+  });
+
+  it('rejects an empty kit', () => {
+    expect(() => createCustomOrder([], catalog(), customer, meta)).toThrow();
+  });
+});
+
+describe('priceFreeze', () => {
+  it('stamps current unit prices on the items', () => {
+    const frozen = priceFreeze(pendingKitOrder(), catalog());
+    expect(frozen.items.map((i) => i.unitPrice)).toEqual([3000, 2000]);
+  });
+});
+
+describe('confirmOrder', () => {
+  it('reserves the assigned variants and freezes prices', () => {
+    const result = confirmOrder(pendingKitOrder(), catalog(), goodAssignments, NOW);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.order.status).toBe('Confirmed');
+    expect(result.order.confirmedAt).toBe(NOW);
+    expect(result.order.items[1].assignments).toEqual([{ variantId: 'mw-mint', quantity: 2 }]);
+    expect(stockOf(result.products, 'balm-coco')).toEqual({ stock: 2, reserved: 1, available: 1 });
+    expect(stockOf(result.products, 'mw-mint')).toEqual({ stock: 4, reserved: 2, available: 2 });
+    expect(result.movements).toHaveLength(2);
+    expect(result.movements[0]).toMatchObject({
+      reason: 'reserve',
+      orderId: 'o1',
+      stockDelta: 0,
+      reservedDelta: 1,
+    });
+  });
+
+  it('keeps the confirmed prices when the catalog price changes later (rule 9)', () => {
+    const result = confirmOrder(pendingKitOrder(), catalog(), goodAssignments, NOW);
+    if (!result.ok) throw new Error('expected ok');
+    const repriced = result.products.map((p) => ({
+      ...p,
+      variants: p.variants.map((v) => ({ ...v, price: 99999 })),
+    }));
+    expect(repriced[0].variants[0].price).toBe(99999);
+    expect(result.order.items.map((i) => i.unitPrice)).toEqual([3000, 2000]);
+    expect(result.order.total).toBe(15000);
+  });
+
+  it('does not mutate its inputs', () => {
+    const products = catalog();
+    const order = pendingKitOrder();
+    confirmOrder(order, products, goodAssignments, NOW);
+    expect(order.status).toBe('Pending');
+    expect(stockOf(products, 'balm-coco').reserved).toBe(0);
+  });
+
+  it('refuses when an item has no variant assignment', () => {
+    const result = confirmOrder(pendingKitOrder(), catalog(), { balm: goodAssignments.balm }, NOW);
+    expect(result).toMatchObject({ ok: false, error: 'missing_assignment' });
+  });
+
+  it('refuses when assignment quantities do not add up to the item quantity', () => {
+    const result = confirmOrder(
+      pendingKitOrder(),
+      catalog(),
+      { ...goodAssignments, mouthwash: [{ variantId: 'mw-mint', quantity: 1 }] },
+      NOW,
+    );
+    expect(result).toMatchObject({ ok: false, error: 'missing_assignment' });
+  });
+
+  it('refuses a variant that belongs to another product', () => {
+    const result = confirmOrder(
+      pendingKitOrder(),
+      catalog(),
+      { ...goodAssignments, balm: [{ variantId: 'mw-mint', quantity: 1 }] },
+      NOW,
+    );
+    expect(result).toMatchObject({ ok: false, error: 'unknown_variant' });
+  });
+
+  it('refuses when stock is insufficient and changes nothing', () => {
+    const products = catalog();
+    products[1].variants[0].reserved = 3; // only 1 mouthwash left
+    const result = confirmOrder(pendingKitOrder(), products, goodAssignments, NOW);
+    expect(result).toMatchObject({ ok: false, error: 'insufficient_stock' });
+    expect(stockOf(products, 'balm-coco').reserved).toBe(0);
+  });
+
+  it('refuses to oversell one variant inside a split assignment', () => {
+    const order = createCustomOrder([{ productId: 'balm', quantity: 3 }], catalog(), customer, meta);
+    const result = confirmOrder(
+      order,
+      catalog(),
+      {
+        balm: [
+          { variantId: 'balm-aloe', quantity: 2 }, // only 1 aloe on the shelf
+          { variantId: 'balm-coco', quantity: 1 },
+        ],
+      },
+      NOW,
+    );
+    expect(result).toMatchObject({ ok: false, error: 'insufficient_stock' });
+  });
+
+  it('accepts a quantity split across variants when each has stock', () => {
+    const order = createCustomOrder([{ productId: 'balm', quantity: 3 }], catalog(), customer, meta);
+    const result = confirmOrder(
+      order,
+      catalog(),
+      {
+        balm: [
+          { variantId: 'balm-aloe', quantity: 1 },
+          { variantId: 'balm-coco', quantity: 2 },
+        ],
+      },
+      NOW,
+    );
+    expect(result.ok).toBe(true);
+  });
+
+  it('only confirms Pending orders', () => {
+    const first = confirmOrder(pendingKitOrder(), catalog(), goodAssignments, NOW);
+    if (!first.ok) throw new Error('expected ok');
+    const again = confirmOrder(first.order, first.products, goodAssignments, NOW);
+    expect(again).toMatchObject({ ok: false, error: 'invalid_status' });
+  });
+});
+
+describe('advanceOrder', () => {
+  function confirmed() {
+    const r = confirmOrder(pendingKitOrder(), catalog(), goodAssignments, NOW);
+    if (!r.ok) throw new Error('expected ok');
+    return r;
+  }
+
+  it('moves Confirmed to Assembled without touching stock', () => {
+    const c = confirmed();
+    const r = advanceOrder(c.order, c.products, NOW);
+    if (!r.ok) throw new Error('expected ok');
+    expect(r.order.status).toBe('Assembled');
+    expect(r.order.assembledAt).toBe(NOW);
+    expect(stockOf(r.products, 'mw-mint')).toEqual({ stock: 4, reserved: 2, available: 2 });
+    expect(r.movements).toEqual([]);
+  });
+
+  it('on delivery deducts physical stock and releases the reservation', () => {
+    const c = confirmed();
+    const a = advanceOrder(c.order, c.products, NOW);
+    if (!a.ok) throw new Error('expected ok');
+    const d = advanceOrder(a.order, a.products, NOW);
+    if (!d.ok) throw new Error('expected ok');
+    expect(d.order.status).toBe('Delivered');
+    expect(stockOf(d.products, 'mw-mint')).toEqual({ stock: 2, reserved: 0, available: 2 });
+    expect(stockOf(d.products, 'balm-coco')).toEqual({ stock: 1, reserved: 0, available: 1 });
+    expect(d.movements).toHaveLength(2);
+    expect(d.movements[0]).toMatchObject({ reason: 'deliver', stockDelta: -1, reservedDelta: -1 });
+  });
+
+  it('cannot advance Pending, Delivered or Cancelled orders', () => {
+    expect(advanceOrder(pendingKitOrder(), catalog(), NOW)).toMatchObject({
+      ok: false,
+      error: 'invalid_status',
+    });
+    const c = confirmed();
+    const x = cancelOrder(c.order, c.products, NOW);
+    if (!x.ok) throw new Error('expected ok');
+    expect(advanceOrder(x.order, x.products, NOW)).toMatchObject({ ok: false });
+  });
+});
+
+describe('cancelOrder', () => {
+  it('cancels a Pending order without any stock movement', () => {
+    const r = cancelOrder(pendingKitOrder(), catalog(), NOW);
+    if (!r.ok) throw new Error('expected ok');
+    expect(r.order.status).toBe('Cancelled');
+    expect(r.order.cancelledAt).toBe(NOW);
+    expect(r.movements).toEqual([]);
+  });
+
+  it('releases reserved stock when cancelling a Confirmed order', () => {
+    const c = confirmOrder(pendingKitOrder(), catalog(), goodAssignments, NOW);
+    if (!c.ok) throw new Error('expected ok');
+    const r = cancelOrder(c.order, c.products, NOW);
+    if (!r.ok) throw new Error('expected ok');
+    expect(stockOf(r.products, 'mw-mint')).toEqual({ stock: 4, reserved: 0, available: 4 });
+    expect(r.movements[0]).toMatchObject({ reason: 'release', stockDelta: 0, reservedDelta: -1 });
+  });
+
+  it('releases reserved stock when cancelling an Assembled order', () => {
+    const c = confirmOrder(pendingKitOrder(), catalog(), goodAssignments, NOW);
+    if (!c.ok) throw new Error('expected ok');
+    const a = advanceOrder(c.order, c.products, NOW);
+    if (!a.ok) throw new Error('expected ok');
+    const r = cancelOrder(a.order, a.products, NOW);
+    if (!r.ok) throw new Error('expected ok');
+    expect(stockOf(r.products, 'balm-coco')).toEqual({ stock: 2, reserved: 0, available: 2 });
+  });
+
+  it('refuses after delivery and when already cancelled', () => {
+    const c = confirmOrder(pendingKitOrder(), catalog(), goodAssignments, NOW);
+    if (!c.ok) throw new Error('expected ok');
+    const a = advanceOrder(c.order, c.products, NOW);
+    if (!a.ok) throw new Error('expected ok');
+    const d = advanceOrder(a.order, a.products, NOW);
+    if (!d.ok) throw new Error('expected ok');
+    expect(cancelOrder(d.order, d.products, NOW)).toMatchObject({ ok: false, error: 'invalid_status' });
+    const x = cancelOrder(pendingKitOrder(), catalog(), NOW);
+    if (!x.ok) throw new Error('expected ok');
+    expect(cancelOrder(x.order, catalog(), NOW)).toMatchObject({ ok: false });
+  });
+});

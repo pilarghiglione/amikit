@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
+
+# Tooling and runtime artifacts
+.claude/
+.atl/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/shots/
+.impeccable/hook.cache.json

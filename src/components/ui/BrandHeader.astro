@@ -1,0 +1,142 @@
+---
+import InstagramIcon from '../InstagramIcon.astro';
+
+interface Props {
+  currentPath?: string;
+  class?: string;
+}
+
+const {
+  currentPath = Astro.url.pathname,
+  class: className = '',
+} = Astro.props;
+
+const isKits = currentPath.startsWith('/kits');
+const isArmar = currentPath.startsWith('/armar');
+---
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class:list={['site-header', className]}>
+  <div class="container header-inner">
+    <a class="wordmark" href="/" aria-label="AmiKit, inicio">
+      <!-- TODO-real-SVG: placeholder wordmark in a script face. Replace with the AmiKit Script Custom SVG logo when the client sends it. -->
+      <span data-todo="real-svg-logo">AmiKit</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav-list">
+        <li>
+          <a
+            class="nav-link"
+            href="/kits"
+            aria-current={isKits ? 'page' : undefined}
+          >
+            Kits
+          </a>
+        </li>
+        <li>
+          <a
+            class="btn btn-primary nav-cta"
+            href="/armar"
+            aria-current={isArmar ? 'page' : undefined}
+          >
+            Armá tu kit
+          </a>
+        </li>
+        <li>
+          <a
+            class="nav-icon"
+            href="https://www.instagram.com/amikitmisiones/"
+            rel="noopener"
+            aria-label="AmiKit en Instagram, @amikitmisiones"
+          >
+            <InstagramIcon />
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: var(--z-header, 40);
+    background: var(--blue);
+    border-bottom: 1px solid rgb(244 246 253 / 0.18);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 4rem;
+    padding-block: var(--space-2);
+  }
+
+  .wordmark {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--lime);
+    text-decoration: none;
+    transition: transform var(--duration) var(--ease-out);
+  }
+  .wordmark:hover {
+    transform: scale(1.02);
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--text-on-blue);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--duration) var(--ease-out);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    color: var(--lime);
+  }
+
+  .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--text-on-blue);
+    border-radius: var(--radius-pill);
+    transition: color var(--duration) var(--ease-out);
+  }
+  .nav-icon:hover {
+    color: var(--lime);
+  }
+
+  .nav-cta {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wordmark:hover {
+      transform: none;
+    }
+  }
+</style>

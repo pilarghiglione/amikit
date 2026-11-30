@@ -1,0 +1,381 @@
+import { useEffect, useRef, useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import type { ActionResult } from '../../data/adminActions';
+import { PHOTO_MAX_CHARS, KIT_SIZES, formatARS, kitAvailability, parseWhole, productPrice } from '../../domain';
+import type { CatalogErrors, KitFormValues, KitItemFormValues, Product, ProductFormValues, VariantFormValues } from '../../domain';
+import { PlusIcon } from '../builder/icons';
+import { fileToDataUrl } from './photo';
+
+const fieldId = (key: string) => `f-${key.replace(/\./g, '-')}`;
+const keyOfId = (id: string) => id.replace(/^f-/, '').replace(/-/g, '.');
+
+/** Editing a field clears its own error so stale messages do not linger. */
+function clearOnEdit(setErrors: (fn: (e: CatalogErrors) => CatalogErrors) => void) {
+  return (event: FormEvent<HTMLFormElement>) => {
+    const key = keyOfId((event.target as HTMLElement).id);
+    setErrors((e) => {
+      if (!(key in e)) return e;
+      const { [key]: _removed, ...rest } = e;
+      return rest;
+    });
+  };
+}
+
+function fieldProps(errors: CatalogErrors, key: string) {
+  return {
+    id: fieldId(key),
+    'aria-invalid': errors[key] ? (true as const) : undefined,
+    'aria-describedby': errors[key] ? `${fieldId(key)}-error` : undefined,
+  };
+}
+
+function FieldError({ errors, k }: { errors: CatalogErrors; k: string }) {
+  return errors[k] ? (
+    <p id={`${fieldId(k)}-error`} className="ad-error">
+      {errors[k]}
+    </p>
+  ) : null;
+}
+
+/** Summary of every problem, focusable so keyboard and screen reader users land on it. */
+function ErrorSummary({ errors, summaryRef }: { errors: CatalogErrors; summaryRef: React.RefObject<HTMLDivElement | null> }) {
+  const keys = Object.keys(errors);
+  if (keys.length === 0) return null;
+  return (
+    <div className="ad-alert" role="alert" tabIndex={-1} ref={summaryRef}>
+      Hay {keys.length} {keys.length === 1 ? 'campo para corregir' : 'campos para corregir'}:
+      <ul>
+        {keys.map((k) => (
+          <li key={k}>
+            <a
+              href={`#${fieldId(k)}`}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(fieldId(k))?.focus();
+              }}
+            >
+              {errors[k]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+interface ProductFormProps {
+  initial: ProductFormValues;
+  existing?: Product;
+  onSave: (values: ProductFormValues) => Promise<ActionResult>;
+  onCancel: () => void;
+}
+
+export function ProductForm({ initial, existing, onSave, onCancel }: ProductFormProps) {
+  const [values, setValues] = useState(initial);
+  const [errors, setErrors] = useState<CatalogErrors>({});
+  const [photoMessage, setPhotoMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => titleRef.current?.focus(), []);
+  useEffect(() => {
+    if (Object.keys(errors).length > 0) summaryRef.current?.focus();
+  }, [errors]);
+
+  const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
+  const setVariant = (index: number, patch: Partial<VariantFormValues>) =>
+    setValues((v) => ({ ...v, variants: v.variants.map((x, i) => (i === index ? { ...x, ...patch } : x)) }));
+
+  const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      set('photo', await fileToDataUrl(file));
+      setPhotoMessage('Foto cargada y reducida. Queda guardada solo en este navegador.');
+    } catch (error) {
+      setPhotoMessage(error instanceof Error ? error.message : 'No pudimos cargar la foto.');
+    }
+    event.target.value = '';
+  };
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    const result = await onSave(values);
+    setBusy(false);
+    if (!result.ok && result.errors) setErrors(result.errors);
+    else if (!result.ok) setErrors({ form: result.message });
+  };
+
+  const previewable = values.photo && !errors.photo;
+
+  return (
+    <form className="ad-card cat-form" onSubmit={submit} onChange={clearOnEdit(setErrors)} noValidate aria-labelledby="product-form-title">
+      <h2 id="product-form-title" tabIndex={-1} ref={titleRef}>
+        {existing ? `Editar ${existing.name}` : 'Nuevo producto'}
+      </h2>
+      <ErrorSummary errors={errors} summaryRef={summaryRef} />
+
+      <div className="ad-field">
+        <label htmlFor="f-name">Nombre</label>
+        <input className="ad-input" {...fieldProps(errors, 'name')} value={values.name} autoComplete="off" onChange={(e) => set('name', e.target.value)} />
+        <FieldError errors={errors} k="name" />
+      </div>
+      <div className="ad-field">
+        <label htmlFor="f-description">Descripción (opcional)</label>
+        <textarea className="ad-textarea" id="f-description" value={values.description} onChange={(e) => set('description', e.target.value)} />
+      </div>
+
+      <div className="photo-field">
+        <div className="ad-field">
+          <label htmlFor="f-photo">Foto: ruta del sitio o link (opcional)</label>
+          <input
+            className="ad-input"
+            {...fieldProps(errors, 'photo')}
+            value={values.photo.startsWith('data:') ? '' : values.photo}
+            placeholder="/img/producto.jpg"
+            autoComplete="off"
+            onChange={(e) => set('photo', e.target.value)}
+          />
+          <FieldError errors={errors} k="photo" />
+        </div>
+        <div className="ad-field">
+          <label htmlFor="f-photo-file">O subir una foto</label>
+          <input className="ad-input" id="f-photo-file" type="file" accept="image/*" onChange={onFile} aria-describedby="photo-note" />
+          <p id="photo-note" className="ad-hint">
+            La foto se reduce y se guarda solo en este navegador (hasta unos {Math.round(PHOTO_MAX_CHARS / 1333)} KB). En el sitio real
+            iría a un servicio de archivos.
+          </p>
+          <p role="status" aria-live="polite" className="ad-hint">
+            {photoMessage}
+          </p>
+        </div>
+        {previewable && <img className="photo-preview" src={values.photo} alt="Vista previa de la foto del producto" />}
+        {values.photo && (
+          <button type="button" className="ad-btn" onClick={() => set('photo', '')}>
+            Quitar foto
+          </button>
+        )}
+      </div>
+
+      <label className="ad-check">
+        <input type="checkbox" checked={values.active} onChange={(e) => set('active', e.target.checked)} />
+        Activo (visible en el sitio)
+      </label>
+
+      <fieldset aria-describedby={errors.variants ? 'f-variants-error' : undefined}>
+        <legend>Variantes</legend>
+        {errors.variants && (
+          <p id="f-variants-error" className="ad-error">
+            {errors.variants}
+          </p>
+        )}
+        {values.variants.map((variant, i) => (
+          <fieldset key={variant.id ?? `new-${i}`}>
+            <legend>Variante {i + 1}</legend>
+            <div className="ad-form-row" data-cols="3">
+              <div className="ad-field">
+                <label htmlFor={fieldId(`variants.${i}.label`)}>Nombre (ej. Coco)</label>
+                <input className="ad-input" {...fieldProps(errors, `variants.${i}.label`)} value={variant.label} autoComplete="off" onChange={(e) => setVariant(i, { label: e.target.value })} />
+                <FieldError errors={errors} k={`variants.${i}.label`} />
+              </div>
+              <div className="ad-field">
+                <label htmlFor={fieldId(`variants.${i}.price`)}>Precio ($)</label>
+                <input className="ad-input num" {...fieldProps(errors, `variants.${i}.price`)} inputMode="numeric" value={variant.price} autoComplete="off" onChange={(e) => setVariant(i, { price: e.target.value })} />
+                <FieldError errors={errors} k={`variants.${i}.price`} />
+              </div>
+              {variant.id ? (
+                <div className="ad-field">
+                  <span className="ad-legend">Stock</span>
+                  <p>{variant.stock} físicas</p>
+                  <p className="ad-hint">Se ajusta desde la pantalla Stock, así queda en el historial.</p>
+                </div>
+              ) : (
+                <div className="ad-field">
+                  <label htmlFor={fieldId(`variants.${i}.stock`)}>Stock inicial</label>
+                  <input className="ad-input num" {...fieldProps(errors, `variants.${i}.stock`)} inputMode="numeric" value={variant.stock} autoComplete="off" onChange={(e) => setVariant(i, { stock: e.target.value })} />
+                  <FieldError errors={errors} k={`variants.${i}.stock`} />
+                </div>
+              )}
+            </div>
+            {!variant.id && values.variants.length > 1 && (
+              <div>
+                <button type="button" className="ad-btn" onClick={() => setValues((v) => ({ ...v, variants: v.variants.filter((_, n) => n !== i) }))}>
+                  Quitar variante {i + 1}
+                </button>
+              </div>
+            )}
+          </fieldset>
+        ))}
+        <div>
+          <button type="button" className="ad-btn" onClick={() => setValues((v) => ({ ...v, variants: [...v.variants, { label: '', price: v.variants.at(-1)?.price ?? '', stock: '0', photo: '' }] }))}>
+            <PlusIcon /> Agregar variante
+          </button>
+        </div>
+      </fieldset>
+
+      <div className="cat-actions">
+        <button type="submit" className="ad-btn" data-kind="primary" disabled={busy} aria-busy={busy || undefined}>
+          {existing ? 'Guardar cambios' : 'Crear producto'}
+        </button>
+        <button type="button" className="ad-btn" onClick={onCancel}>
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}
+
+interface KitFormProps {
+  initial: KitFormValues;
+  existingName?: string;
+  products: Product[];
+  onSave: (values: KitFormValues) => Promise<ActionResult>;
+  onCancel: () => void;
+}
+
+export function KitForm({ initial, existingName, products, onSave, onCancel }: KitFormProps) {
+  const [values, setValues] = useState(initial);
+  const [errors, setErrors] = useState<CatalogErrors>({});
+  const [busy, setBusy] = useState(false);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => titleRef.current?.focus(), []);
+  useEffect(() => {
+    if (Object.keys(errors).length > 0) summaryRef.current?.focus();
+  }, [errors]);
+
+  const set = <K extends keyof KitFormValues>(key: K, value: KitFormValues[K]) => setValues((v) => ({ ...v, [key]: value }));
+  const setItem = (index: number, patch: Partial<KitItemFormValues>) =>
+    setValues((v) => ({ ...v, items: v.items.map((x, i) => (i === index ? { ...x, ...patch } : x)) }));
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    const result = await onSave(values);
+    setBusy(false);
+    if (!result.ok && result.errors) setErrors(result.errors);
+    else if (!result.ok) setErrors({ form: result.message });
+  };
+
+  // Live availability with today's stock, from whatever valid lines are typed so far.
+  const previewItems = values.items
+    .filter((i) => products.some((p) => p.id === i.productId) && parseWhole(i.quantity) >= 1)
+    .map((i) => ({ kitId: 'preview', productId: i.productId, quantity: parseWhole(i.quantity) }));
+  const preview = kitAvailability({ id: 'preview', name: '', size: '', price: 0, active: true }, previewItems, products);
+  const suggested = previewItems.reduce((sum, i) => {
+    const product = products.find((p) => p.id === i.productId);
+    return product && product.variants.length > 0 ? sum + productPrice(product) * i.quantity : sum;
+  }, 0);
+  const nameOf = (id: string) => products.find((p) => p.id === id)?.name ?? id;
+
+  return (
+    <form className="ad-card cat-form" onSubmit={submit} onChange={clearOnEdit(setErrors)} noValidate aria-labelledby="kit-form-title">
+      <h2 id="kit-form-title" tabIndex={-1} ref={titleRef}>
+        {existingName ? `Editar kit ${existingName}` : 'Nuevo kit'}
+      </h2>
+      <ErrorSummary errors={errors} summaryRef={summaryRef} />
+
+      <div className="ad-form-row" data-cols="2">
+        <div className="ad-field">
+          <label htmlFor="f-name">Nombre</label>
+          <input className="ad-input" {...fieldProps(errors, 'name')} value={values.name} autoComplete="off" onChange={(e) => set('name', e.target.value)} />
+          <FieldError errors={errors} k="name" />
+        </div>
+        <div className="ad-field">
+          <label htmlFor="f-size">Tamaño</label>
+          <select className="ad-select" {...fieldProps(errors, 'size')} value={values.size} onChange={(e) => set('size', e.target.value)}>
+            {KIT_SIZES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <FieldError errors={errors} k="size" />
+        </div>
+      </div>
+      <div className="ad-form-row" data-cols="2">
+        <div className="ad-field">
+          <label htmlFor="f-price">Precio del kit ($)</label>
+          <input className="ad-input num" {...fieldProps(errors, 'price')} inputMode="numeric" value={values.price} autoComplete="off" onChange={(e) => set('price', e.target.value)} />
+          <FieldError errors={errors} k="price" />
+          {suggested > 0 && <p className="ad-hint">Los productos de la receta suman {formatARS(suggested)} a precio de hoy.</p>}
+        </div>
+        <div className="ad-field">
+          <label htmlFor="f-season">Temporada (opcional)</label>
+          <input className="ad-input" id="f-season" value={values.season} autoComplete="off" onChange={(e) => set('season', e.target.value)} />
+        </div>
+      </div>
+      <div className="ad-field">
+        <label htmlFor="f-description">Descripción (opcional)</label>
+        <textarea className="ad-textarea" id="f-description" value={values.description} onChange={(e) => set('description', e.target.value)} />
+      </div>
+      <label className="ad-check">
+        <input type="checkbox" checked={values.active} onChange={(e) => set('active', e.target.checked)} />
+        Activo (visible en el sitio)
+      </label>
+
+      <fieldset aria-describedby={errors.items ? 'f-items-error' : undefined}>
+        <legend>Receta</legend>
+        {errors.items && (
+          <p id="f-items-error" className="ad-error">
+            {errors.items}
+          </p>
+        )}
+        {values.items.map((item, i) => (
+          <div className="ad-form-row" data-cols="3" key={i}>
+            <div className="ad-field">
+              <label htmlFor={fieldId(`items.${i}.productId`)}>Producto {i + 1}</label>
+              <select className="ad-select" {...fieldProps(errors, `items.${i}.productId`)} value={item.productId} onChange={(e) => setItem(i, { productId: e.target.value })}>
+                <option value="">Elegí un producto</option>
+                {products.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                    {p.active ? '' : ' (inactivo)'}
+                  </option>
+                ))}
+              </select>
+              <FieldError errors={errors} k={`items.${i}.productId`} />
+            </div>
+            <div className="ad-field">
+              <label htmlFor={fieldId(`items.${i}.quantity`)}>Cantidad</label>
+              <input className="ad-input num" {...fieldProps(errors, `items.${i}.quantity`)} inputMode="numeric" value={item.quantity} autoComplete="off" onChange={(e) => setItem(i, { quantity: e.target.value })} />
+              <FieldError errors={errors} k={`items.${i}.quantity`} />
+            </div>
+            <div className="ad-field">
+              <span className="ad-legend" aria-hidden="true">&nbsp;</span>
+              <button type="button" className="ad-btn" onClick={() => setValues((v) => ({ ...v, items: v.items.filter((_, n) => n !== i) }))}>
+                Quitar producto {i + 1}
+              </button>
+            </div>
+          </div>
+        ))}
+        <div>
+          <button type="button" className="ad-btn" onClick={() => setValues((v) => ({ ...v, items: [...v.items, { productId: '', quantity: '1' }] }))}>
+            <PlusIcon /> Agregar producto
+          </button>
+        </div>
+      </fieldset>
+
+      <div className="cat-preview" role="status" aria-live="polite">
+        <strong>Disponibilidad hoy: </strong>
+        {previewItems.length === 0
+          ? 'Agregá productos para verla.'
+          : preview.available
+            ? 'Disponible, hay stock para toda la receta.'
+            : `Sin stock. ${preview.shortages.map((s) => `${nameOf(s.productId)}: hacen falta ${s.required} y hay ${s.available}`).join('; ')}.`}
+      </div>
+
+      <div className="cat-actions">
+        <button type="submit" className="ad-btn" data-kind="primary" disabled={busy} aria-busy={busy || undefined}>
+          {existingName ? 'Guardar cambios' : 'Crear kit'}
+        </button>
+        <button type="button" className="ad-btn" onClick={onCancel}>
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}

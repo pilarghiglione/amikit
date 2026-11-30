@@ -1,0 +1,11 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import CatalogPage from '../../components/admin/CatalogPage';
+---
+
+<Admin title="Catálogo">
+  <CatalogPage client:load />
+  <noscript>
+    <p class="ad-wrap">Para usar el panel necesitás activar JavaScript.</p>
+  </noscript>
+</Admin>

@@ -1,0 +1,11 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import OrdersPage from '../../components/admin/OrdersPage';
+---
+
+<Admin title="Pedidos">
+  <OrdersPage client:load />
+  <noscript>
+    <p class="ad-wrap">Para usar el panel necesitás activar JavaScript.</p>
+  </noscript>
+</Admin>

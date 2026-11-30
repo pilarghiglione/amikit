@@ -1,0 +1,1043 @@
+---
+import Base from '../layouts/Base.astro';
+import KitPhoto from '../components/KitPhoto.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
+import Sticker from '../components/ui/Sticker.astro';
+import PriceLabel from '../components/ui/PriceLabel.astro';
+import WaveDivider from '../components/ui/WaveDivider.astro';
+import { seed } from '../data/seed';
+import { formatARS, startingPriceBySize, kitRecipe } from '../domain';
+
+const sizes = startingPriceBySize(seed.kits, { activeOnly: true }).map((entry) => {
+  const kit = seed.kits.find((k) => k.active && k.size === entry.size);
+  const products = kit ? kitRecipe(kit.id, seed.kitItems, seed.products).length : 0;
+  return { ...entry, products };
+});
+const cheapest = Math.min(...seed.kits.filter((k) => k.active).map((k) => k.price));
+
+interface SizeConfig {
+  sticker: string;
+  stickerVariant: 'lime' | 'yellow' | 'red' | 'ink';
+  stickerTilt: number;
+  tagline: string;
+  description: string;
+  highlight: boolean;
+  cta: string;
+}
+
+const sizeConfig: Record<string, SizeConfig> = {
+  Mini: {
+    sticker: 'Ideal para agradecer',
+    stickerVariant: 'yellow',
+    stickerTilt: -2,
+    tagline: 'Compacto y ágil',
+    description: 'El detalle perfecto para dar las gracias, un mimo express o celebrar un momento cercano.',
+    highlight: false,
+    cta: 'Ver opciones Mini',
+  },
+  Medio: {
+    sticker: 'El favorito',
+    stickerVariant: 'lime',
+    stickerTilt: 2,
+    tagline: 'Equilibrio y variedad',
+    description: 'La combinación más elegida: rutina de cuidado diario con una cuidada selección de productos.',
+    highlight: true,
+    cta: 'Ver opciones Medio',
+  },
+  Premium: {
+    sticker: 'Para sorprender',
+    stickerVariant: 'yellow',
+    stickerTilt: -1.5,
+    tagline: 'Abundante y exclusivo',
+    description: 'Nuestra experiencia de cuidado personal más completa y curada, pensada para ocasiones memorables.',
+    highlight: false,
+    cta: 'Ver opciones Premium',
+  },
+};
+
+const strip = [
+  {
+    src: '/img/kit-tray-mixed-contents.jpg',
+    alt: 'Bandeja con productos de cuidado personal listos para armar un kit',
+    caption: 'Detalles pensados',
+    tilt: -2,
+  },
+  {
+    src: '/img/kit-box-pink-wipes-open.jpg',
+    alt: 'Caja abierta con toallitas rosas y máscara facial',
+    caption: 'Todo listo para entregar',
+    tilt: 2.5,
+  },
+  {
+    src: '/img/kit-box-masks-mouthwash-sunflowers.jpg',
+    alt: 'Caja con máscaras faciales y enjuague bucal sobre un mantel de girasoles',
+    caption: 'Momentos compartidos',
+    tilt: -1.5,
+  },
+  {
+    src: '/img/kit-kiwi-mask-honey-balm.jpg',
+    alt: 'Máscara de kiwi, crema de manos y bálsamo de miel',
+    caption: 'Mimos que hacen bien',
+    tilt: 2,
+  },
+  {
+    src: '/img/kit-box-repellent-soap-sunscreen.jpg',
+    alt: 'Caja con repelente, jabón y protector solar sobre viruta',
+    caption: 'Cuidado y frescura',
+    tilt: -2.5,
+  },
+];
+
+const steps = [
+  {
+    title: 'Elegís o armás',
+    text: 'Tomá un kit prediseñado de nuestro catálogo o creá el tuyo producto por producto con total transparente en vivo.',
+  },
+  {
+    title: 'Te escribimos por WhatsApp',
+    text: 'Mandás tu pedido y te contactamos enseguida para coordinar los detalles, dedicatoria y horario.',
+  },
+  {
+    title: 'Lo confirmamos y lo entregamos',
+    text: 'Confirmamos el stock en el momento, armamos la caja con viruta y cinta, y la entregamos en Posadas.',
+  },
+];
+---
+
+<Base>
+  <!-- 1. Editorial Hero (Retro Pop + Scrapbook touch) -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Menos elegir. Más compartir.</h1>
+        <p class="lead">
+          Kits de cuidado personal listos para regalar en Posadas. Elegí uno armado con intención o armá el tuyo producto por producto.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/armar">Armá tu kit</a>
+          <a class="btn btn-outline" href="/kits">Ver kits armados</a>
+        </div>
+      </div>
+
+      <div class="table" aria-hidden="false">
+        <div class="hero-photo">
+          <KitPhoto
+            src="/img/kit-box-vitamin-c-orange-honey-balm.jpg"
+            alt="Caja AmiKit abierta con productos de vitamina C y naranja sobre viruta"
+            caption="Así llega tu AmiKit"
+            tilt={-3}
+            eager
+            sizes="(min-width: 64rem) 26rem, 70vw"
+          />
+          <div class="hero-sticker-pos">
+            <Sticker variant="lime" tilt={10} class="hero-sticker">
+              <span>desde</span> {formatARS(cheapest)}
+            </Sticker>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <WaveDivider fill="var(--paper-warm)" />
+  </section>
+
+  <!-- 30% Editorial Warm Paper Flow -->
+  <div class="paper-flow">
+    <!-- 2. Differentiated Kit Cards ("Tres tamaños, infinitas intenciones") -->
+    <section class="sizes container" aria-labelledby="tamanos">
+      <div class="section-intro">
+        <h2 id="tamanos">Tres tamaños, infinitas intenciones</h2>
+        <p class="section-lead">
+          Cajas armadas con productos de cuidado personal, pensadas para regalar sin complicaciones ni elecciones eternas.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        {
+          sizes.map((s) => {
+            const config = sizeConfig[s.size] || {
+              sticker: 'Especial',
+              stickerVariant: 'lime' as const,
+              stickerTilt: 0,
+              tagline: 'Cuidado y sorpresa',
+              description: 'Armado especial para regalar.',
+              highlight: false,
+              cta: 'Ver opciones',
+            };
+
+            return (
+              <article
+                class:list={[
+                  'kit-card',
+                  `card-${s.size.toLowerCase()}`,
+                  { 'is-featured': config.highlight },
+                ]}
+              >
+                <div class="card-header">
+                  <Sticker
+                    variant={config.stickerVariant}
+                    tilt={config.stickerTilt}
+                    class="card-sticker"
+                  >
+                    {config.sticker}
+                  </Sticker>
+                  {config.highlight && <span class="highlight-chip">El más elegido</span>}
+                </div>
+
+                <div class="card-main">
+                  <h3 class="card-title">{s.size}</h3>
+                  <p class="card-tagline">{config.tagline}</p>
+                  <p class="card-desc">{config.description}</p>
+                </div>
+
+                <div class="card-details">
+                  <div class="card-products-badge">
+                    <span class="sparkle-icon" aria-hidden="true">✦</span>
+                    <span>Desde <strong>{s.products} productos</strong> seleccionados</span>
+                  </div>
+                  <div class="card-price-box">
+                    <PriceLabel
+                      price={s.price}
+                      prefix="desde"
+                      size={config.highlight ? 'lg' : 'md'}
+                      variant={config.highlight ? 'lime' : 'ink'}
+                    />
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <a
+                    href={`/kits#${s.size.toLowerCase()}`}
+                    class:list={[
+                      'card-action-btn',
+                      config.highlight ? 'btn btn-primary' : 'btn btn-card',
+                    ]}
+                  >
+                    <span>{config.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <p class="fine-print">
+        Precios en pesos argentinos. Los confirmamos por WhatsApp al armar tu pedido según disponibilidad de stock.
+      </p>
+    </section>
+
+    <!-- 3. Custom Builder Callout ("Un regalo tan único como quien lo recibe") -->
+    <section class="builder-callout container" aria-labelledby="builder-title">
+      <div class="builder-card">
+        <div class="builder-header">
+          <Sticker variant="lime" tilt={-2} class="builder-sticker">
+            Personalización total
+          </Sticker>
+          <h2 id="builder-title">Un regalo tan único como quien lo recibe</h2>
+          <p class="builder-lead">
+            ¿Tenés una idea específica o querés combinar productos a tu gusto? En nuestro armador elegís paso a paso y ves el total en vivo sin sorpresas.
+          </p>
+        </div>
+
+        <div class="builder-steps">
+          <div class="builder-step">
+            <span class="builder-step-num" aria-hidden="true">1</span>
+            <div class="builder-step-text">
+              <h3>Elegí el tamaño de caja</h3>
+              <p>Mini, Medio o Premium según tu presupuesto y el momento que quieras crear.</p>
+            </div>
+          </div>
+
+          <div class="builder-step">
+            <span class="builder-step-num" aria-hidden="true">2</span>
+            <div class="builder-step-text">
+              <h3>Elegí los productos con total en vivo</h3>
+              <p>Skincare, cuidado corporal, accesorios y mimos con total actualizado en pantalla.</p>
+            </div>
+          </div>
+
+          <div class="builder-step">
+            <span class="builder-step-num" aria-hidden="true">3</span>
+            <div class="builder-step-text">
+              <h3>Te lo entregamos en Posadas con tarjeta personalizada</h3>
+              <p>Tu caja llega armada con viruta de madera, cinta de regalo y tu dedicatoria especial.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-action-wrap">
+          <a class="btn btn-primary btn-builder" href="/armar">
+            Empezar a armar
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cómo funciona & Entrega y pago -->
+    <section class="how container" aria-labelledby="como">
+      <div class="section-intro">
+        <h2 id="como">Cómo funciona</h2>
+        <p class="section-lead">
+          Desde que elegís hasta que la caja está en manos de quien querés, todo en 3 simples pasos.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((step, i) => (
+            <li class="step-card">
+              <span class="step-num" aria-hidden="true">{i + 1}</span>
+              <div class="step-content">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="facts container" aria-labelledby="entrega">
+      <div class="section-intro">
+        <h2 id="entrega">Entrega y pago</h2>
+        <p class="section-lead">
+          Cuentas claras y coordinación personalizada para cada entrega en Posadas.
+        </p>
+      </div>
+      <div class="facts-grid">
+        <article class="fact-card">
+          <div class="fact-badge" aria-hidden="true">📍</div>
+          <h3>Envío solo en Posadas</h3>
+          <p>
+            El envío es coordinado exclusivamente en Posadas. Acordamos el día, la franja horaria y el punto de entrega directamente por WhatsApp.
+          </p>
+        </article>
+
+        <article class="fact-card">
+          <div class="fact-badge" aria-hidden="true">💳</div>
+          <h3>Pagás por transferencia o efectivo</h3>
+          <p>
+            Abonás por transferencia bancaria anticipada o en efectivo al recibir tu pedido en mano, sin intermediarios ni cargos sorpresa.
+          </p>
+        </article>
+
+        <article class="fact-card">
+          <div class="fact-badge" aria-hidden="true">✨</div>
+          <h3>Los productos son ejemplos</h3>
+          <p>
+            Las fotos de catálogo y armados son referencias reales. El contenido final de cada caja se confirma con vos según disponibilidad de stock.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Así se siente regalar (Scrapbook Lifestyle Gallery) -->
+    <section class="lifestyle-gallery" aria-labelledby="galeria-titulo">
+      <div class="container gallery-header">
+        <div class="section-intro">
+          <Sticker variant="yellow" tilt={-2} class="gallery-sticker">
+            Momentos AmiKit
+          </Sticker>
+          <h2 id="galeria-titulo">Así se siente regalar</h2>
+          <p class="section-lead">
+            Detalles pensados, aromas que abrazan y la emoción de abrir una caja preparada con dedicación en Posadas.
+          </p>
+        </div>
+      </div>
+
+      <div class="polaroid-wrapper">
+        <ul class="polaroid-strip" role="list">
+          {
+            strip.map((photo) => (
+              <li class="polaroid-item">
+                <figure class="polaroid-card" style={`--tilt: ${photo.tilt}deg`}>
+                  <div class="polaroid-frame">
+                    <picture>
+                      <source srcset={photo.src.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width="960"
+                        height="1280"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+                  <figcaption class="polaroid-caption">{photo.caption}</figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="container gallery-footer">
+        <p class="instagram-note">
+          Armados anteriores reales. Mirá más momentos e ideas en
+          <a
+            href="https://www.instagram.com/amikitmisiones/"
+            rel="noopener"
+            target="_blank"
+            class="instagram-cta"
+          >
+            <InstagramIcon size={20} />
+            <span>@amikitmisiones en Instagram</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Wave divider transitioning warm paper into electric blue closing -->
+    <WaveDivider fill="var(--blue)" />
+  </div>
+
+  <!-- 6. Closing Section (High-Energy Retro Pop) -->
+  <section class="closing" aria-labelledby="cierre">
+    <div class="container closing-inner">
+      <div class="closing-copy">
+        <Sticker variant="lime" tilt={-2} class="closing-sticker">
+          ¿Listo para regalar?
+        </Sticker>
+        <h2 id="cierre">Armemos tu próximo regalo</h2>
+        <p class="closing-lead">
+          Elegí una opción armada lista para entregar o armá una combinación exclusiva en minutos. Te asesoramos por WhatsApp para que todo sea perfecto.
+        </p>
+      </div>
+      <div class="closing-actions">
+        <a class="btn btn-primary" href="/armar">Armá tu kit</a>
+        <a class="btn btn-outline" href="/kits">Ver kits armados</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ==========================================================================
+     1. Hero Section
+     ========================================================================== */
+  .hero {
+    background: var(--blue);
+    color: var(--text-on-blue);
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+  .hero-copy {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+  }
+  h1 {
+    font-size: var(--text-display);
+    color: var(--text-on-blue);
+  }
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--text-on-blue-soft);
+    line-height: 1.5;
+  }
+  .hero-actions {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .table {
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: linear-gradient(118deg, var(--table-red) 0 52%, var(--blue-600) 52%);
+    border-radius: var(--radius-lg);
+  }
+  .hero-photo {
+    position: relative;
+    width: min(52vw, 14rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo {
+      animation: drop 900ms var(--ease-out) both;
+    }
+    @keyframes drop {
+      from {
+        opacity: 0.4;
+        transform: translateY(-1.5rem) rotate(4deg);
+      }
+    }
+  }
+  .hero-sticker-pos {
+    position: absolute;
+    right: -1.25rem;
+    bottom: 2.25rem;
+    z-index: 2;
+  }
+  .hero-sticker {
+    display: grid !important;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: var(--text-sm) !important;
+    line-height: 1.05 !important;
+    text-align: center;
+    box-shadow: var(--shadow-md) !important;
+  }
+  .hero-sticker span {
+    font-size: var(--text-xs);
+    display: block;
+    font-weight: 600;
+  }
+  .hero :global(.wave-divider-wrapper) {
+    margin-bottom: -1px;
+  }
+
+  /* ==========================================================================
+     Paper Flow Container (Warm paper surface for Editorial + Scrapbook)
+     ========================================================================== */
+  .paper-flow {
+    background: var(--paper-warm);
+    color: var(--ink-deep);
+    padding-top: var(--space-6);
+  }
+  .paper-flow :global(.wave-divider-wrapper) {
+    margin-bottom: -1px;
+  }
+
+  /* Shared section introduction */
+  .section-intro {
+    max-width: 44rem;
+  }
+  .section-intro h2 {
+    color: var(--ink-deep);
+  }
+  .section-lead {
+    color: var(--n-700);
+    font-size: var(--text-lg);
+    margin-top: var(--space-2);
+    line-height: 1.5;
+  }
+
+  /* ==========================================================================
+     2. Differentiated Kit Cards
+     ========================================================================== */
+  .sizes {
+    padding-bottom: var(--space-4);
+  }
+  .cards-grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+  .kit-card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform var(--duration) var(--ease-out),
+      box-shadow var(--duration) var(--ease-out);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .card-main {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .card-title {
+    font-size: var(--text-2xl);
+    color: var(--ink-deep);
+    line-height: 1;
+  }
+  .card-tagline {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--blue-600);
+  }
+  .card-desc {
+    font-size: var(--text-sm);
+    color: var(--n-700);
+    line-height: 1.45;
+  }
+  .card-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--paper-border);
+  }
+  .card-products-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--ink-deep);
+    background: var(--paper-warm);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--paper-border);
+    width: fit-content;
+  }
+  .sparkle-icon {
+    color: var(--box-yellow-600);
+    font-weight: 800;
+  }
+  .card-price-box {
+    display: flex;
+    align-items: center;
+  }
+  .card-footer {
+    padding-top: var(--space-2);
+  }
+  .card-action-btn {
+    width: 100%;
+    min-height: 2.85rem;
+    font-size: var(--text-base);
+  }
+  .btn-card {
+    background: var(--ink-deep);
+    color: var(--lime);
+    border: 2px solid transparent;
+  }
+  .btn-card:hover {
+    background: var(--ink);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* Specific Card Treatments */
+  .card-mini {
+    border: 1.5px solid var(--paper-border);
+  }
+  .card-mini:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-medio {
+    border: 2.5px solid var(--blue);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6) var(--space-5);
+    box-shadow: var(--shadow-md);
+    position: relative;
+  }
+  .highlight-chip {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-xs);
+    color: var(--blue);
+    background: var(--n-100);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .card-premium {
+    border: 1.5px solid var(--paper-border);
+    padding: var(--space-6) var(--space-5);
+  }
+  .card-premium:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .fine-print {
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--n-700);
+    text-align: center;
+  }
+
+  /* ==========================================================================
+     3. Custom Builder Callout
+     ========================================================================== */
+  .builder-callout {
+    margin-top: var(--space-8);
+  }
+  .builder-card {
+    background: var(--ink-deep);
+    color: var(--text-on-blue);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6) var(--space-5);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+  .builder-header {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 46rem;
+  }
+  .builder-header h2 {
+    color: #ffffff;
+    font-size: var(--text-2xl);
+    margin-top: var(--space-2);
+  }
+  .builder-lead {
+    color: var(--text-on-blue-soft);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+  .builder-steps {
+    display: grid;
+    gap: var(--space-4);
+    margin-block: var(--space-6);
+  }
+  .builder-step {
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.15);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+  .builder-step-num {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    background: var(--lime);
+    color: var(--ink-deep);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-base);
+  }
+  .builder-step-text h3 {
+    font-size: var(--text-base);
+    color: #ffffff;
+    margin-bottom: var(--space-1);
+  }
+  .builder-step-text p {
+    font-size: var(--text-sm);
+    color: var(--text-on-blue-soft);
+    line-height: 1.45;
+  }
+  .builder-action-wrap {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .btn-builder {
+    font-size: var(--text-lg);
+    padding: var(--space-3) var(--space-6);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ==========================================================================
+     4. "Cómo funciona" & "Entrega y pago"
+     ========================================================================== */
+  .how {
+    margin-top: var(--space-8);
+  }
+  .steps {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step-card {
+    background: #ffffff;
+    border: 1.5px solid var(--paper-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    background: var(--blue);
+    color: var(--lime);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-xl);
+  }
+  .step-content h3 {
+    font-size: var(--text-lg);
+    color: var(--ink-deep);
+    margin-bottom: var(--space-1);
+  }
+  .step-content p {
+    font-size: var(--text-sm);
+    color: var(--n-700);
+    line-height: 1.5;
+  }
+
+  .facts {
+    margin-top: var(--space-8);
+  }
+  .facts-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+  }
+  .fact-card {
+    background: #ffffff;
+    border: 1.5px solid var(--paper-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .fact-badge {
+    font-size: 1.75rem;
+    line-height: 1;
+    margin-bottom: var(--space-1);
+  }
+  .fact-card h3 {
+    font-size: var(--text-lg);
+    color: var(--ink-deep);
+  }
+  .fact-card p {
+    font-size: var(--text-sm);
+    color: var(--n-700);
+    line-height: 1.5;
+  }
+
+  /* ==========================================================================
+     5. "Así se siente regalar" (Scrapbook Lifestyle Gallery)
+     ========================================================================== */
+  .lifestyle-gallery {
+    margin-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+  .gallery-header {
+    margin-bottom: var(--space-5);
+  }
+  .polaroid-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  .polaroid-strip {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-4) var(--gutter);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-5);
+  }
+  .polaroid-item {
+    flex: 0 0 min(70vw, 15rem);
+    scroll-snap-align: center;
+  }
+  .polaroid-card {
+    margin: 0;
+    padding: 0.65rem 0.65rem 1.25rem;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: var(--shadow-md);
+    transform: rotate(var(--tilt));
+    transition: transform var(--duration) var(--ease-out);
+  }
+  .polaroid-card:hover {
+    transform: rotate(0deg) scale(1.03);
+    z-index: 2;
+  }
+  .polaroid-frame {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--ink-deep);
+    border-radius: 2px;
+  }
+  .polaroid-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.06) saturate(1.08) sepia(0.08);
+  }
+  .polaroid-caption {
+    font-family: var(--font-script);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink-deep);
+    text-align: center;
+    margin-top: 0.65rem;
+    line-height: 1.1;
+  }
+  .gallery-footer {
+    margin-top: var(--space-5);
+  }
+  .instagram-note {
+    font-size: var(--text-sm);
+    color: var(--n-700);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .instagram-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--n-100);
+    transition: background-color var(--duration) var(--ease-out);
+  }
+  .instagram-cta:hover {
+    background: var(--n-200);
+    text-decoration: underline;
+  }
+
+  /* ==========================================================================
+     6. Closing Section (High-Energy Retro Pop)
+     ========================================================================== */
+  .closing {
+    background: var(--blue);
+    color: var(--text-on-blue);
+    padding-block: var(--space-8);
+  }
+  .closing-inner {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .closing-copy {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 42rem;
+  }
+  .closing-copy h2 {
+    color: #ffffff;
+    font-size: var(--text-2xl);
+    margin-top: var(--space-2);
+  }
+  .closing-lead {
+    color: var(--text-on-blue-soft);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+  .closing-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* ==========================================================================
+     Responsive Media Queries
+     ========================================================================== */
+  @media (min-width: 30rem) {
+    .closing-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-7);
+      padding-block: var(--space-7);
+      align-items: stretch;
+    }
+    .hero-actions {
+      grid-auto-flow: column;
+      justify-content: start;
+    }
+    .table {
+      padding-block: var(--space-6);
+    }
+    .hero-photo {
+      width: min(100%, 22rem);
+    }
+
+    .cards-grid {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+      gap: var(--space-4);
+    }
+    .card-medio {
+      transform: translateY(-0.5rem);
+    }
+    .card-medio:hover {
+      transform: translateY(-0.75rem);
+    }
+
+    .builder-card {
+      padding: var(--space-8) var(--space-7);
+    }
+    .builder-steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+    .facts-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+
+    .closing-inner {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-7);
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cards-grid {
+      gap: var(--space-5);
+    }
+    .polaroid-strip {
+      overflow-x: visible;
+      justify-content: center;
+      padding-inline: var(--gutter);
+    }
+    .polaroid-item {
+      flex: 1 1 0;
+      max-width: 14.5rem;
+    }
+  }
+
+  /* ==========================================================================
+     Accessibility & Reduced Motion
+     ========================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-photo,
+    .hero-sticker,
+    .card-mini,
+    .card-medio,
+    .card-premium,
+    .polaroid-card,
+    .btn,
+    .btn-card:hover {
+      animation: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>

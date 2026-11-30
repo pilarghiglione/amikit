@@ -1,0 +1,110 @@
+/*
+ * AmiKit design tokens.
+ * World: an electric-blue table with a yellow gift box on it. The blue is the
+ * saturated Instagram blue (~#1F3FBF), NOT the muted brand-manual #3E3B6A,
+ * which is kept as deep ink for shadows and dark text. Exact blue is still
+ * unconfirmed with the client.
+ */
+:root {
+  /* Brand colour */
+  --blue: #1f3fbf;
+  --blue-600: #1a35a0;
+  --blue-400: #4a67d9;
+  --ink: #3e3b6a;
+  --ink-deep: #1b1a3a;
+  --lime: #c0e64c;
+  --lime-600: #a9d02f;
+  --box-yellow: #f5d90a;
+  --box-yellow-600: #d9bd00;
+  --table-red: #e8482c;
+
+  /* Neutrals tinted toward blue */
+  --n-0: #ffffff;
+  --n-50: #f4f6fd;
+  --n-100: #e7ebf8;
+  --n-200: #d3daf1;
+  --n-300: #b4bedf;
+  --n-500: #6f79a8;
+  --n-700: #3b4170;
+  --n-900: #15173a;
+
+  /* Warm editorial surfaces and neutrals */
+  --paper-warm: #fbfaf4;
+  --paper-warm-shade: #f4f0e4;
+  --paper-border: #ede7d5;
+  --mist-blue: #e7ebf8;
+  --mist-50: #f4f6fd;
+
+  /* Semantic roles */
+  --bg: var(--blue);
+  --surface: var(--n-0);
+  --text-on-blue: #f4f6fd;
+  --text-on-blue-soft: #d3daf1;
+  --text: var(--n-900);
+  --text-soft: var(--n-700);
+  --accent: var(--lime);
+  --focus: var(--box-yellow);
+  --danger: #b3261e;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+  --gutter: 1rem; /* 16px side gutters on mobile */
+  --container: 72rem;
+
+  /* Breakpoints */
+  --bp-sm: 30rem; /* 480px */
+  --bp-md: 48rem; /* 768px */
+  --bp-lg: 64rem; /* 1024px */
+  --bp-xl: 80rem; /* 1280px */
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 20;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Radius: sticker-like */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  /* Depth: offset plus soft blur, tinted by the ink colour */
+  --shadow-sm: 0 2px 6px rgb(27 26 58 / 0.18);
+  --shadow-md: 0 8px 20px rgb(27 26 58 / 0.24), 0 2px 4px rgb(27 26 58 / 0.14);
+
+  /* Type */
+  --font-heading: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Lato', system-ui, sans-serif;
+  /* Placeholder script face until the real AmiKit Script SVG logo arrives. */
+  --font-script: 'Caveat', cursive;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.8vw, 3.25rem);
+  --text-display: clamp(2.5rem, 1.6rem + 4.4vw, 5rem);
+
+  --measure: 68ch;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 220ms;
+
+  /* Blue-and-white wave stripe from the packaging, as a repeating SVG tile. */
+  --wave-stripe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cpath d='M0 9 Q16 -3 32 9 T64 9' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cpath d='M0 19 Q16 7 32 19 T64 19' fill='none' stroke='white' stroke-width='3.5' opacity='.75'/%3E%3Cpath d='M0 29 Q16 17 32 29 T64 29' fill='none' stroke='white' stroke-width='3.5' opacity='.5'/%3E%3C/svg%3E");
+  --wave-size: 64px 32px;
+}

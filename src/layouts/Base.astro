@@ -1,0 +1,45 @@
+---
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/caveat/700.css';
+import '../styles/global.css';
+import BrandHeader from '../components/ui/BrandHeader.astro';
+import BrandFooter from '../components/ui/BrandFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'AmiKit | Kits listos para regalar',
+  description = 'Kits de skincare, belleza y cuidado personal listos para regalar, en Posadas, Misiones. Elegí uno armado o armá el tuyo.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f3fbf" />
+    <meta name="description" content={description} />
+    {/* favicon.svg is authored vector (AmiKit "A" on electric blue), no external provenance */}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <BrandHeader currentPath={Astro.url.pathname} />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <BrandFooter />
+    <script>
+      import '../scripts/kit-availability';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'span'> {
+  variant?: 'lime' | 'yellow' | 'red' | 'ink';
+  tilt?: number;
+  class?: string;
+}
+
+const {
+  variant = 'lime',
+  tilt,
+  class: className = '',
+  style: inlineStyle = '',
+  ...rest
+} = Astro.props;
+
+const tiltStyle = tilt !== undefined ? `transform: rotate(${tilt}deg);` : '';
+const combinedStyle = [tiltStyle, inlineStyle].filter(Boolean).join(' ');
+---
+
+<span
+  class:list={['sticker-badge', `variant-${variant}`, className]}
+  style={combinedStyle || undefined}
+  {...rest}
+>
+  <slot />
+</span>
+
+<style>
+  .sticker-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-sm);
+    line-height: 1.1;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform var(--duration) var(--ease-out);
+  }
+
+  .variant-lime {
+    background: var(--lime);
+    color: var(--ink-deep);
+    border-color: rgba(27, 26, 58, 0.1);
+  }
+
+  .variant-yellow {
+    background: var(--box-yellow);
+    color: var(--ink-deep);
+    border-color: rgba(27, 26, 58, 0.1);
+  }
+
+  .variant-red {
+    background: var(--danger);
+    color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .variant-ink {
+    background: var(--ink-deep);
+    color: var(--lime);
+    border-color: rgba(192, 230, 76, 0.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sticker-badge {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
